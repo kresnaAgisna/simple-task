@@ -1,0 +1,50 @@
+<html>
+<script>
+  // replace to this ecb70d1c97587f9c842b39f405b3268a if you dont have one
+  const API_KEY = "API_KEY"
+
+
+  async function getWeather() {
+    // API calls
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/forecast?q=Jakarta&units=metric&appid=${API_KEY}`
+    )
+
+    const data = await res.json()
+
+    // Hash map 
+    const weather = {}
+
+    // Loop through data and fill out the hashmap {"date": temperature}
+    data.list.forEach(item => {
+      const date = item.dt_txt.split(" ")[0]
+
+      if (!weather[date]) {
+        weather[date] = item.main.temp
+      }
+    })
+
+    const resultArr = ['Weather Forecast:']
+
+    Object.entries(weather)
+      .slice(0, 5)
+      .forEach((data) => {
+        // format the date before pushing
+        const formattedDate = new Date(data[0]).toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        })
+
+        resultArr.push(`${formattedDate}: ${data[1]}°C`)
+      })
+
+    console.log(resultArr.join('\n'))
+
+  }
+
+  getWeather()
+</script>
+
+</html>
